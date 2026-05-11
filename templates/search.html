@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Results</title>
+</head>
+<body>
+  <h1>"{{ keyword }}" 검색 결과</h1>
+
+  <a href="/">← 다시 검색하기</a>
+
+  <h2>총 {{ jobs|length }}개의 채용공고</h2>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>포지션</th>
+        <th>회사명</th>
+        <th>상세정보</th>
+        <th>링크</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for job in jobs %}
+      <tr>
+        <td>{{ job.title }}</td>
+        <td>{{ job.company_name }}</td>
+        <td>{{ job.description }}</td>
+        <td>
+          <a href="{{ job.link }}" target="_blank">지원하기</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
